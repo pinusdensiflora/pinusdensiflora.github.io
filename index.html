@@ -4,40 +4,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>그날 심은 소나무는 지금 몇 m?</title>
+  <meta name="description" content="날짜를 넣으면 그날 심은 소나무가 지금 몇 m인지 알려 줘요.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>🌲 그날 심은 소나무는 지금 몇 m?</h1>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">🌲 Pinus densiflora</p>
+      <h1>그날 심은 소나무는<br>지금 몇 m?</h1>
+      <p class="lede">태어난 날, 처음 만난 날, 기억하고 싶은 어떤 날.<br>그날 소나무 한 그루를 심었다면 지금 얼마나 컸을까요?</p>
+    </header>
 
-  <p>내가 태어난 날 소나무 한 그루를 심었다면, 그 나무는 지금 얼마나 컸을까요?</p>
+    <section class="card ask" aria-labelledby="ask-title">
+      <h2 id="ask-title" class="visually-hidden">날짜 입력</h2>
+      <form id="pine-form">
+        <label for="plant-date">소나무를 심은 날</label>
+        <div class="row">
+          <input type="date" id="plant-date" required>
+          <button type="submit">키 재 보기</button>
+        </div>
+        <div class="chips" aria-label="빠른 선택">
+          <button type="button" class="chip" data-years="1">1년 전</button>
+          <button type="button" class="chip" data-years="10">10년 전</button>
+          <button type="button" class="chip" data-years="30">30년 전</button>
+          <button type="button" class="chip" data-years="60">60년 전</button>
+        </div>
+      </form>
+    </section>
 
-  <h2>예시</h2>
-  <p>30년 전에 심은 소나무는 지금 약 <strong>9.9m</strong>예요. 아파트 3층 정도 높이예요.</p>
+    <section id="result" class="card result" hidden aria-live="polite">
+      <div class="result-text">
+        <p class="age" id="age-text"></p>
+        <p class="height"><span id="height-num">0</span><span class="unit" id="height-unit">m</span></p>
+        <p class="sentence" id="sentence"></p>
+        <ul class="compare" id="compare"></ul>
+        <p class="note" id="note"></p>
+      </div>
+      <figure class="scene">
+        <svg id="scene" viewBox="0 0 300 340" role="img" aria-label="사람과 소나무 키 비교 그림"></svg>
+        <figcaption>사람(1.7m)과 나란히 서 본 내 소나무</figcaption>
+      </figure>
+    </section>
 
-  <h2>소나무는 이렇게 자라요</h2>
-  <p>중부지방 소나무 숲의 나이별 평균 키예요.</p>
-  <table border="1">
-    <thead>
-      <tr><th>나이 (년)</th><th>평균 키 (m)</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>20</td><td>8.1</td></tr>
-      <tr><td>30</td><td>9.9</td></tr>
-      <tr><td>40</td><td>10.9</td></tr>
-      <tr><td>50</td><td>11.4</td></tr>
-      <tr><td>60</td><td>11.7</td></tr>
-      <tr><td>80</td><td>11.9</td></tr>
-    </tbody>
-  </table>
-  <p>젊을 때는 쑥쑥 크다가, 60살쯤부터는 거의 자라지 않아요.</p>
+    <section class="card" aria-labelledby="curve-title">
+      <h2 id="curve-title">소나무는 이렇게 자라요</h2>
+      <p class="sub">어릴 땐 쑥쑥, 60살 즈음부터는 거의 그대로예요. 그래프 위에 마우스를 올려 보세요.</p>
+      <div class="chart-wrap">
+        <svg id="curve" viewBox="0 0 640 300" role="img" aria-label="나이에 따른 소나무 평균 키 그래프"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+      <details>
+        <summary>표로 보기</summary>
+        <table>
+          <thead><tr><th>나이 (년)</th><th>평균 키 (m)</th></tr></thead>
+          <tbody id="data-table"></tbody>
+        </table>
+      </details>
+    </section>
 
-  <p><em>곧 생년월일을 넣으면 내 소나무 키를 계산해 주는 기능이 생길 예정이에요.</em></p>
+    <footer class="foot">
+      <p>
+        자료: 전주현·손영모·강진택 (2017), 「중부지방소나무의 생장특성 및 경험적 임분수확모델 개발」,
+        한국임학회지 106(2), Table 7 (지위지수 12, 현실림).
+      </p>
+      <p>
+        계산식: 표에 맞춘 성장 곡선 <code>키 = 12.0 × (1 − e<sup>−0.065×나이</sup>)<sup>1.24</sup></code>.
+        평균적인 숲에서 자랐다고 가정한 추정치이고, 20살 미만은 표에 없는 구간이라 특히 대략적이에요.
+      </p>
+    </footer>
+  </main>
 
-  <hr>
-  <p>
-    <small>
-      자료: 전주현·손영모·강진택 (2017), 「중부지방소나무의 생장특성 및 경험적 임분수확모델 개발」, 한국임학회지 106(2), Table 7 (지위지수 12).
-      평균적인 숲에서 자랐을 때의 추정치예요.
-    </small>
-  </p>
+  <script src="script.js"></script>
 </body>
 </html>
