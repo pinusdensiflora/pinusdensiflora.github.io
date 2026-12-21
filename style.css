@@ -1,0 +1,213 @@
+/* ---------- 색과 기본값 ---------- */
+:root {
+  --bg: #f6f2e9;
+  --surface: #fffdf8;
+  --ink: #1f2a22;
+  --ink-soft: #5b675e;
+  --line: #e3ddcf;
+  --pine: #2e6b45;
+  --pine-dark: #1f4d31;
+  --pine-light: #e3efe5;
+  --bark: #8a5a3b;
+  --sky: #eaf2f4;
+  --ground: #d9cfb8;
+  --person: #9aa59c;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(31, 42, 34, .06), 0 8px 24px rgba(31, 42, 34, .06);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a16;
+    --surface: #1c241e;
+    --ink: #e9efe9;
+    --ink-soft: #a3b0a6;
+    --line: #2f3a32;
+    --pine: #6fbf8a;
+    --pine-dark: #9bd8ae;
+    --pine-light: #24362a;
+    --bark: #b8815c;
+    --sky: #1a2629;
+    --ground: #3a3527;
+    --person: #6f7a72;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- 머리말 ---------- */
+.hero { text-align: center; margin-bottom: 32px; }
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pine-light);
+  color: var(--pine-dark);
+  font-size: 14px;
+  font-style: italic;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lede { margin: 0; color: var(--ink-soft); }
+
+/* ---------- 카드 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card h2 { margin: 0 0 4px; font-size: 20px; }
+.sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- 입력 ---------- */
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+input[type="date"] {
+  flex: 1 1 200px;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+input[type="date"]:focus { outline: 2px solid var(--pine); outline-offset: 1px; }
+
+button { font: inherit; cursor: pointer; }
+button[type="submit"] {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pine);
+  color: var(--surface);
+  font-weight: 700;
+  transition: transform .15s ease, background .15s ease;
+}
+button[type="submit"]:hover { background: var(--pine-dark); }
+button[type="submit"]:active { transform: scale(.97); }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.chip:hover { border-color: var(--pine); color: var(--pine-dark); }
+
+/* ---------- 결과 ---------- */
+.result {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 16px;
+  align-items: center;
+  animation: rise .4s ease both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.age { margin: 0; color: var(--ink-soft); }
+.height {
+  margin: 4px 0 8px;
+  font-size: clamp(56px, 12vw, 80px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--pine-dark);
+  font-variant-numeric: tabular-nums;
+}
+.unit { font-size: .4em; margin-left: 4px; font-weight: 700; }
+.sentence { margin: 0 0 12px; font-weight: 600; }
+.compare { list-style: none; padding: 0; margin: 0 0 12px; }
+.compare li { padding: 4px 0; color: var(--ink-soft); }
+.note { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.note:empty { display: none; }
+
+.scene { margin: 0; text-align: center; }
+.scene svg { width: 100%; height: auto; display: block; }
+.scene figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+
+#tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 1.2s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- 그래프 ---------- */
+.chart-wrap { position: relative; }
+#curve { width: 100%; height: auto; display: block; touch-action: none; }
+.grid line { stroke: var(--line); stroke-width: 1; }
+.axis text { fill: var(--ink-soft); font-size: 12px; }
+.axis-title { fill: var(--ink-soft); font-size: 12px; }
+.estimate-band { fill: var(--pine-light); opacity: .7; }
+.estimate-label { fill: var(--ink-soft); font-size: 12px; }
+.curve-line { fill: none; stroke: var(--pine); stroke-width: 2; stroke-linecap: round; }
+.data-dot { fill: var(--pine); stroke: var(--surface); stroke-width: 2; }
+.me-dot { fill: var(--pine-dark); stroke: var(--surface); stroke-width: 3; }
+.me-label { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.crosshair { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.hover-dot { fill: var(--surface); stroke: var(--pine-dark); stroke-width: 2; }
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--ink-soft); font-size: 14px; }
+table { border-collapse: collapse; margin-top: 8px; width: 100%; max-width: 320px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink-soft); font-weight: 600; }
+
+/* ---------- 바닥글 ---------- */
+.foot { color: var(--ink-soft); font-size: 13px; padding: 8px 4px; }
+.foot code { font-size: 12px; }
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 600px) {
+  .page { padding-top: 32px; }
+  .result { grid-template-columns: 1fr; }
+  .scene { max-width: 260px; margin: 0 auto; }
+  /* 그래프가 화면 폭에 맞춰 약 절반으로 줄어드니 글자는 2배 정도로 */
+  .axis text, .axis-title, .estimate-label { font-size: 22px; }
+  .me-label { font-size: 22px; }
+  .card { padding: 20px; }
+}
